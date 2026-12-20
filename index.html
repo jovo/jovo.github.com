@@ -2,50 +2,45 @@
 <html lang="en">
 
 <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-69121088-4"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'UA-69121088-4');
-    </script>
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Joshua (jovo) T. Vogelstein: Associate Professor of Biomedical Engineering at Johns Hopkins University, founding director of the NeuroData lab, co-founder of Flourish, venture partner at Catalio Capital.">
     <meta name="theme-color" content="#05070b">
     <title>jovo</title>
-    <link rel="shortcut icon" href="ocp_main3.ico">
-    <link rel="preload" href="fonts/newcm/NewCM10-Book.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="source/img/icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="source/img/icons/apple-touch-icon.png">
+    <meta property="og:site_name" content="jovo">
+    <meta property="og:title" content="Joshua (jovo) T. Vogelstein">
+    <meta property="og:description" content="I forge flourishing codes. Co-founder of Flourish, venture partner at Catalio Capital, associate professor at Johns Hopkins, founding director of NeuroData.">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://jovo.me/">
+    <meta property="og:image" content="https://jovo.me/source/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Fonts and colours shared with neurodata.io and the ProLearn docs: neurodata/neurodata.io source/css/theme.css -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neurodata/neurodata.io@deploy/source/css/theme.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-        /* Fonts and colours shared with neurodata.io (from github.com/jovo/agent-council slides theme). */
-        @font-face { font-family: "NewCM Title"; font-weight: 700; font-display: swap; src: url("fonts/newcm/NewCMSans10-Bold.woff2") format("woff2"); }
-        @font-face { font-family: "NewCM Body"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/newcm/NewCM10-Book.woff2") format("woff2"); }
-        @font-face { font-family: "NewCM Body"; font-weight: 400; font-style: italic; font-display: swap; src: url("fonts/newcm/NewCM10-BookItalic.woff2") format("woff2"); }
-        @font-face { font-family: "NewCM Body"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/newcm/NewCM10-Bold.woff2") format("woff2"); }
-
         :root {
-            color-scheme: dark;
-            --bg: #05070b;
-            --panel: #0f141c;
-            --ink: #f4f7fb;
-            --muted: #a6b2c4;
-            --rule: #283244;
-            --em: #e879f9;      /* pink: emphasis, not clickable */
-            --link: #f6c343;    /* gold: links */
-            --title: "NewCM Title", "Helvetica Neue", Arial, sans-serif;
-            --body: "NewCM Body", Georgia, "Times New Roman", serif;
+            --bg: var(--nd-bg);
+            --panel: var(--nd-panel);
+            --ink: var(--nd-ink);
+            --muted: var(--nd-muted);
+            --rule: var(--nd-rule);
+            --em: var(--nd-em);      /* pink: emphasis, not clickable */
+            --link: var(--nd-link);  /* gold: links */
+            --title: var(--nd-font-title);
+            --body: var(--nd-font-body);
         }
 
         *, *::before, *::after { box-sizing: border-box; }
         html { font-size: 17px; -webkit-text-size-adjust: 100%; }
         body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
 
-        a { color: var(--link); text-decoration: underline; text-decoration-color: rgba(246, 195, 67, .45); text-underline-offset: 3px; }
+        a { color: var(--link); text-decoration: underline; text-decoration-color: var(--nd-link-line); text-underline-offset: 3px; }
         a:hover { text-decoration-color: currentColor; }
         .em { color: var(--em); }
 
@@ -259,6 +254,12 @@
         </div>
 
     </main>
+    <ul class="nd-family" aria-label="Related sites">
+        <li><a href="https://neurodata.io/">neuro<span>data</span></a></li>
+        <li><a href="https://jovo.me/" aria-current="page">jo<span>vo</span></a></li>
+        <li><a href="https://docs.neurodata.io/prolearn/">pro<span>learn</span></a></li>
+        <li><a href="https://flourishlabs.ai/">flourish</a></li>
+    </ul>
 </body>
 
 </html>
