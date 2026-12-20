@@ -59,9 +59,13 @@
         .side .tag { font-size: 1.15rem; margin: 0 0 18px; }
         .side .roles { color: var(--muted); font-size: .95rem; margin: 0 0 22px; padding: 0; list-style: none; }
         .side .roles li { margin-bottom: 8px; }
-        .icons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-        .icons a { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--rule); border-radius: 50%; color: var(--ink); text-decoration: none; font-size: .95rem; }
-        .icons a:hover { border-color: var(--link); color: var(--link); }
+        .links { display: grid; gap: 12px; }
+        .grp { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; gap: 8px; }
+        .glab { font-family: var(--title); font-size: .78rem; color: var(--muted); }
+        .icons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+        .icons a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule); border-radius: 50%; color: var(--ink); text-decoration: none; font-size: .92rem; transition: color .15s, border-color .15s; }
+        .icons a:hover, .icons a:focus-visible { color: var(--brand, var(--link)); border-color: var(--brand, var(--link)); }
+        .icons a:hover .logo, .icons a:focus-visible .logo { background: var(--color) center / contain no-repeat; -webkit-mask: none; mask: none; }
         .icons .logo { width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 
         /* right column */
@@ -92,7 +96,7 @@
             .side { position: static; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 22px; align-items: start; }
             .side img { grid-row: span 3; }
             .side h1 { margin-top: 0; font-size: 1.8rem; }
-            .side .roles, .side .icons { grid-column: 1 / -1; }
+            .side .roles, .side .links { grid-column: 1 / -1; }
             .side .roles { margin-top: 18px; }
         }
         @media (max-width: 640px) {
@@ -116,21 +120,37 @@
                 <li>Associate Professor of <a href="https://www.bme.jhu.edu/">Biomedical Engineering</a> at <a href="https://www.jhu.edu/">Johns Hopkins University</a></li>
                 <li>Founding Director of the <a href="https://neurodata.io/">NeuroData lab</a> since 2014</li>
             </ul>
-            <ul class="icons" aria-label="Links">
-                <li><a href="https://www.linkedin.com/in/jovo1/" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                <li><a href="https://scholar.google.com/citations?user=DWPfdT4AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a></li>
-                <li><a href="https://neurodata.io/about/jovo/" title="Professional Website" aria-label="Professional website"><i class="fas fa-globe"></i></a></li>
-                <li><a href="https://github.com/jovo" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://en.wikipedia.org/wiki/Joshua_Vogelstein" title="Wikipedia" aria-label="Wikipedia"><i class="fab fa-wikipedia-w"></i></a></li>
-                <li><a href="https://twitter.com/neuro_data" title="Twitter" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a></li>
-                <li><a href="https://www.facebook.com/jovo1" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
-                <li><a href="https://www.instagram.com/a.mystical.mind/" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
-                <li><a href="https://medium.com/@progl" title="Medium blog" aria-label="Medium blog"><i class="fab fa-medium"></i></a></li>
-                <li><a href="mailto:kbiasuc1@jhu.edu?subject=Message for Joshua Vogelstein" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-                <li><a href="https://calendly.com/joshuav/" title="hang out" aria-label="Book a time"><i class="far fa-calendar-alt"></i></a></li>
-                <li><a href="https://www.sacredsons.com/" title="Sacred Son LT1" aria-label="Sacred Son LT1"><span class="logo" style="--src:url(source/img/icons/sacredsons.png)"></span></a></li>
-                <li><a href="https://conscious.is/" title="CLG Certified 15 Commitments Coach" aria-label="CLG Certified 15 Commitments Coach"><span class="logo" style="--src:url(source/img/icons/conscious.png)"></span></a></li>
-            </ul>
+            <div class="links">
+                <div class="grp"><span class="glab">work</span>
+                    <ul class="icons">
+                    <li><a style="--brand:#4285f4" href="https://scholar.google.com/citations?user=DWPfdT4AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a></li>
+                    <li><a style="--brand:#e879f9" href="https://neurodata.io/about/jovo/" title="Professional Website" aria-label="Professional website"><i class="fas fa-globe"></i></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://github.com/jovo" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://en.wikipedia.org/wiki/Joshua_Vogelstein" title="Wikipedia" aria-label="Wikipedia"><i class="fab fa-wikipedia-w"></i></a></li>
+                    </ul>
+                </div>
+                <div class="grp"><span class="glab">follow</span>
+                    <ul class="icons">
+                    <li><a style="--brand:#3b8fe0" href="https://www.linkedin.com/in/jovo1/" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://twitter.com/neuro_data" title="Twitter" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://medium.com/@progl" title="Medium blog" aria-label="Medium blog"><i class="fab fa-medium"></i></a></li>
+                    <li><a style="--brand:#3b82f6" href="https://www.facebook.com/jovo1" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                    <li><a style="--brand:#e4405f" href="https://www.instagram.com/a.mystical.mind/" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+                <div class="grp"><span class="glab">practice</span>
+                    <ul class="icons">
+                    <li><a style="--brand:#e0a21b" href="https://www.sacredsons.com/" title="Sacred Son LT1" aria-label="Sacred Son LT1"><span class="logo" style="--src:url(source/img/icons/sacredsons.png);--color:url(source/img/icons/sacredsons-color.png)"></span></a></li>
+                    <li><a style="--brand:#d0182b" href="https://conscious.is/" title="CLG Certified 15 Commitments Coach" aria-label="CLG Certified 15 Commitments Coach"><span class="logo" style="--src:url(source/img/icons/conscious.png);--color:url(source/img/icons/conscious-color.png)"></span></a></li>
+                    </ul>
+                </div>
+                <div class="grp"><span class="glab">contact</span>
+                    <ul class="icons">
+                    <li><a style="--brand:#f6c343" href="mailto:kbiasuc1@jhu.edu?subject=Message for Joshua Vogelstein" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+                    <li><a style="--brand:#f6c343" href="https://calendly.com/joshuav/" title="hang out" aria-label="Book a time"><i class="far fa-calendar-alt"></i></a></li>
+                    </ul>
+                </div>
+            </div>
         </aside>
 
         <div class="content">
