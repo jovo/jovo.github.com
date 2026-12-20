@@ -65,13 +65,27 @@
         .icons .logo { width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 
         /* right column */
-        h2 { font-family: var(--title); font-size: 1.05rem; letter-spacing: .02em; color: var(--muted); margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
-        .tl { list-style: none; margin: 0; padding: 0; }
-        .tl li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-        .tl li:last-child { border-bottom: 0; }
-        .tl li.life > span:last-child { color: var(--muted); font-style: italic; }
-        .tl .yr { font-family: var(--title); color: var(--muted); font-size: 1rem; padding-top: 2px; }
-        .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 48px; }
+        h2 { font-family: var(--title); font-size: 1.05rem; letter-spacing: .02em; color: var(--muted); margin: 0; }
+        .tl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-bottom: 14px; margin-bottom: 26px; border-bottom: 1px solid var(--rule); }
+        .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 0; padding: 0; font-family: var(--title); font-size: .85rem; color: var(--muted); }
+        .legend .ev { display: flex; align-items: center; gap: 8px; }
+        .legend .node { width: 22px; height: 22px; font-size: 10px; }
+
+        /* vertical timeline: year | line with a marker per event | text */
+        .tl { --yr: 4.2rem; --gap: 22px; --node: 30px; position: relative; list-style: none; margin: 0; padding: 0; }
+        .tl::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: calc(var(--yr) + var(--gap) + var(--node) / 2 - 1px); width: 2px; background: linear-gradient(var(--rule), var(--rule)) no-repeat; background-size: 2px 100%; }
+        .year { display: grid; grid-template-columns: var(--yr) minmax(0, 1fr); gap: var(--gap); }
+        .year + .year { margin-top: 10px; }
+        .year h3 { margin: 0; padding-top: 4px; text-align: right; font-family: var(--title); font-size: 1.05rem; color: var(--muted); }
+        .evs { list-style: none; margin: 0; padding: 0; }
+        .ev { display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: 16px; align-items: start; }
+        .evs .ev { padding-bottom: 18px; }
+        .node { position: relative; z-index: 1; width: var(--node); height: var(--node); border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--rule); color: var(--ink); font-size: 11px; }
+        .ev.work .node::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+        .ev.algo .node { border-color: #4a5a78; background: #0f141c; }
+        .ev.life .node { border-color: var(--em); background: #2a1030; color: var(--em); }
+        .txt { padding-top: 3px; }
+        .ev.life .txt { color: var(--em); font-family: var(--title); font-size: 1.05rem; padding-top: 4px; }
 
         @media (max-width: 960px) {
             .page { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 32px; }
@@ -82,9 +96,9 @@
             .side .roles { margin-top: 18px; }
         }
         @media (max-width: 640px) {
-            .cols { grid-template-columns: minmax(0, 1fr); gap: 40px; }
             .side { grid-template-columns: 104px minmax(0, 1fr); }
-            .tl li { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 12px; }
+            .tl { --yr: 2.9rem; --gap: 12px; --node: 26px; }
+            .ev { gap: 12px; }
         }
     </style>
 </head>
@@ -121,29 +135,106 @@
 
         <div class="content">
             <section>
-                <h2>timeline</h2>
-                <ul class="tl">
-                    <li><span class="yr">2026</span><span>Co-founded <a href="https://www.wired.com/story/jeff-bezos-is-funding-a-wild-hunt-for-the-brains-core-algorithm/">Flourish</a></span></li>
-                    <li><span class="yr">2025</span><span>Co-authored first <a href="https://link.springer.com/chapter/10.1007/978-3-032-00800-8_32">transcoded neural network</a> algorithm in <span class="em">AGI</span>, 100,000x more sample-efficient than a same-size transformer (<a href="https://arxiv.org/abs/2507.10951">pdf</a>)</span></li>
-                    <li><span class="yr">2025</span><span>Co-authored <a href="https://www.google.com/books/edition/_/uBY00QEACAAJ?hl=en">monograph</a> on graph machine learning, published by <span class="em">Cambridge University Press</span> (<a href="https://docs.neurodata.io/graph-stats-book/coverpage.html">online</a>)</span></li>
-                    <li><span class="yr">2023</span><span>Co-senior author on first brain connectome ever <a href="https://www.science.org/doi/10.1126/science.add9330">published</a> in <span class="em">Science</span>, <span class="em">NatGeo</span> top medical <a href="https://www.nationalgeographic.com/premium/article/medical-breakthroughs-2023-gene-therapy-crispr-cancer-fertility">breakthrough</a> of the year (<a href="https://www.biorxiv.org/content/10.1101/2022.11.28.516756v1">pdf</a>)</span></li>
-                    <li class="life"><span class="yr">2022</span><span>Hawk born</span></li>
-                    <li><span class="yr">2020</span><span>Co-author first <a href="https://ieeexplore.ieee.org/document/11108956/">continual</a> learning algorithm to demonstrate both forward and backward transfer, advances it at <a href="https://proceedings.mlr.press/v232/de-silva23a/de-silva23a.pdf">Collas '22</a>, <a href="https://neurips.cc/virtual/2024/poster/94786">Neurips '24</a>, and <a href="https://link.springer.com/chapter/10.1007/978-3-032-00686-8_3">AGI '25</a></span></li>
-                    <li class="life"><span class="yr">2019</span><span>Owl born</span></li>
-                    <li><span class="yr">2019</span><span>Co-developed <a href="https://graspologic-org.github.io/graspologic/">graph machine learning library</a> with <span class="em">Microsoft Research</span></span></li>
-                    <li><span class="yr">2019</span><span>SOTA algorithm for spectral embedding (<a href="https://jmlr.org/papers/v20/19-490.html">paper</a>, <a href="https://github.com/graspologic-org/graspologic">code</a>)</span></li>
-                    <li><span class="yr">2019</span><span>SOTA algorithm for high dimensional clustering (<a href="https://arxiv.org/abs/1909.02688">paper</a>, <a href="https://github.com/tathey1/autogmm">code</a>)</span></li>
-                    <li><span class="yr">2019</span><span>SOTA algorithm for geodesic estimation (<a href="https://arxiv.org/abs/1907.02844">paper</a>, <a href="https://github.com/neurodata/treeple">code</a>)</span></li>
-                    <li><span class="yr">2018</span><span>Co-founded <a href="https://www.linkedin.com/company/gigantum/">Gigantum</a>, big data cloud platform, bought by <a href="https://www.nvidia.com/en-us/on-demand/session/gtcspring21-s32169/">Nvidia</a>, 2022</span></li>
-                    <li class="life"><span class="yr">2017</span><span>Lion born</span></li>
-                    <li><span class="yr">2016</span><span>SOTA algorithm for high dimensional hypothesis testing (<a href="https://elifesciences.org/articles/41690">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multiscale_graphcorr.html">code</a>)</span></li>
-                    <li><span class="yr">2015</span><span>Co-developed <a href="https://arxiv.org/abs/1506.03410">ML method</a> which is <span class="em">Google</span>'s <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">recommended</a> tabular ML method since 2023: the SOTA algorithm for tabular supervised learning (<a href="https://jmlr.org/papers/v21/18-664.html">paper</a>, <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">code</a>)</span></li>
-                    <li class="life"><span class="yr">2014</span><span>married the love of my life</span></li>
-                    <li><span class="yr">2011</span><span>Co-founded <a href="https://neurodata.io/project/ocp/">Open Connectome Project</a>, absorbed by <span class="em">Applied Physics Lab</span> in 2020</span></li>
-                    <li><span class="yr">2011</span><span>SOTA algorithm for graph matching (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121002">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/optimize.qap-faq.html">code</a>)</span></li>
-                    <li><span class="yr">2009</span><span>PhD in <a href="https://neuroscience.jhu.edu/">Neuroscience</a> and MSE in <a href="https://engineering.jhu.edu/ams/">Applied Mathematics and Statistics</a> from <a href="https://www.jhu.edu/">Johns Hopkins University</a></span></li>
-                    <li class="life"><span class="yr">1983</span><span>fell in love with the love of my life</span></li>
-                </ul>
+                <div class="tl-head">
+                    <h2>timeline</h2>
+                    <ul class="legend" aria-label="Legend">
+                        <li class="ev life"><span class="node"><i class="fas fa-heart" aria-hidden="true"></i></span>family</li>
+                        <li class="ev algo"><span class="node"><i class="fas fa-code" aria-hidden="true"></i></span>SOTA algorithm</li>
+                        <li class="ev work"><span class="node"></span>career</li>
+                    </ul>
+                </div>
+                <ol class="tl">
+                    <li class="year">
+                        <h3>2026</h3>
+                        <ul class="evs">
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-founded <a href="https://www.wired.com/story/jeff-bezos-is-funding-a-wild-hunt-for-the-brains-core-algorithm/">Flourish</a></div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2025</h3>
+                        <ul class="evs">
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-authored first <a href="https://link.springer.com/chapter/10.1007/978-3-032-00800-8_32">transcoded neural network</a> algorithm in AGI, 100,000x more sample-efficient than a same-size transformer (<a href="https://arxiv.org/abs/2507.10951">pdf</a>)</div></li>
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-authored <a href="https://www.google.com/books/edition/_/uBY00QEACAAJ?hl=en">monograph</a> on graph machine learning, published by Cambridge University Press (<a href="https://docs.neurodata.io/graph-stats-book/coverpage.html">online</a>)</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2023</h3>
+                        <ul class="evs">
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-senior author on first brain connectome ever <a href="https://www.science.org/doi/10.1126/science.add9330">published</a> in Science, NatGeo top medical <a href="https://www.nationalgeographic.com/premium/article/medical-breakthroughs-2023-gene-therapy-crispr-cancer-fertility">breakthrough</a> of the year (<a href="https://www.biorxiv.org/content/10.1101/2022.11.28.516756v1">pdf</a>)</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2022</h3>
+                        <ul class="evs">
+                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">Hawk born</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2020</h3>
+                        <ul class="evs">
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-author first <a href="https://ieeexplore.ieee.org/document/11108956/">continual</a> learning algorithm to demonstrate both forward and backward transfer, advances it at <a href="https://proceedings.mlr.press/v232/de-silva23a/de-silva23a.pdf">Collas '22</a>, <a href="https://neurips.cc/virtual/2024/poster/94786">Neurips '24</a>, and <a href="https://link.springer.com/chapter/10.1007/978-3-032-00686-8_3">AGI '25</a></div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2019</h3>
+                        <ul class="evs">
+                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">Owl born</div></li>
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-developed <a href="https://graspologic-org.github.io/graspologic/">graph machine learning library</a> with Microsoft Research</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-code" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for spectral embedding (<a href="https://jmlr.org/papers/v20/19-490.html">paper</a>, <a href="https://github.com/graspologic-org/graspologic">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-code" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for high dimensional clustering (<a href="https://arxiv.org/abs/1909.02688">paper</a>, <a href="https://github.com/tathey1/autogmm">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-code" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for geodesic estimation (<a href="https://arxiv.org/abs/1907.02844">paper</a>, <a href="https://github.com/neurodata/treeple">code</a>)</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2018</h3>
+                        <ul class="evs">
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-founded <a href="https://www.linkedin.com/company/gigantum/">Gigantum</a>, big data cloud platform, bought by <a href="https://www.nvidia.com/en-us/on-demand/session/gtcspring21-s32169/">Nvidia</a>, 2022</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2017</h3>
+                        <ul class="evs">
+                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">Lion born</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2016</h3>
+                        <ul class="evs">
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-code" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for high dimensional hypothesis testing (<a href="https://elifesciences.org/articles/41690">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multiscale_graphcorr.html">code</a>)</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2015</h3>
+                        <ul class="evs">
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-code" aria-hidden="true"></i></span><div class="txt">Co-developed <a href="https://arxiv.org/abs/1506.03410">ML method</a> which is Google's <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">recommended</a> tabular ML method since 2023: the SOTA algorithm for tabular supervised learning (<a href="https://jmlr.org/papers/v21/18-664.html">paper</a>, <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">code</a>)</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2014</h3>
+                        <ul class="evs">
+                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">married the love of my life</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2011</h3>
+                        <ul class="evs">
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-founded <a href="https://neurodata.io/project/ocp/">Open Connectome Project</a>, absorbed by Applied Physics Lab in 2020</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-code" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for graph matching (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121002">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/optimize.qap-faq.html">code</a>)</div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>2009</h3>
+                        <ul class="evs">
+                            <li class="ev work"><span class="node" title="career"></span><div class="txt">PhD in <a href="https://neuroscience.jhu.edu/">Neuroscience</a> and MSE in <a href="https://engineering.jhu.edu/ams/">Applied Mathematics and Statistics</a> from <a href="https://www.jhu.edu/">Johns Hopkins University</a></div></li>
+                        </ul>
+                    </li>
+                    <li class="year">
+                        <h3>1983</h3>
+                        <ul class="evs">
+                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">fell in love with the love of my life</div></li>
+                        </ul>
+                    </li>
+                </ol>
             </section>
         </div>
 
