@@ -20,8 +20,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <!-- Fonts and colours shared with neurodata.io and the ProLearn docs: neurodata/neurodata.io source/css/theme.css -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neurodata/neurodata.io@deploy/source/css/theme.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neurodata/neurodata.io@b48b5bd640da1e64f7c27638ff1d6b7204569722/source/css/theme.css">
 
     <style>
         :root {
@@ -55,12 +54,15 @@
         .side .roles { color: var(--muted); font-size: .95rem; margin: 0 0 22px; padding: 0; list-style: none; }
         .side .roles li { margin-bottom: 8px; }
         .links { display: grid; gap: 12px; }
-        .grp { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; gap: 8px; }
-        .glab { font-family: var(--title); font-size: .78rem; color: var(--muted); }
+        .grp { display: block; }
         .icons { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
         .icons a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule); border-radius: 50%; color: var(--ink); text-decoration: none; font-size: .92rem; transition: color .15s, border-color .15s; }
         .icons a:hover, .icons a:focus-visible { color: var(--brand, var(--link)); border-color: var(--brand, var(--link)); }
         .icons a:hover .logo, .icons a:focus-visible .logo { background: var(--color) center / contain no-repeat; -webkit-mask: none; mask: none; }
+        .icons .ic { width: 1em; height: 1em; fill: currentColor; }
+        .node .ic { width: 1em; height: 1em; fill: currentColor; }
+        /* Practice and contact share a row; a wider gap separates the two groups. */
+        .icons .gap { margin-left: 14px; }
         .icons .logo { width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 
         /* right column */
@@ -104,6 +106,22 @@
 </head>
 
 <body>
+    <!-- Icons: Font Awesome Free 6.5.2 by @fontawesome, https://fontawesome.com, icons licensed CC BY 4.0 (https://fontawesome.com/license/free). -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-graduation-cap" viewBox="0 0 640 512"><path d="M320 32c-8.1 0-16.1 1.4-23.7 4.1L15.8 137.4C6.3 140.9 0 149.9 0 160s6.3 19.1 15.8 22.6l57.9 20.9C57.3 229.3 48 259.8 48 291.9v28.1c0 28.4-10.8 57.7-22.3 80.8c-6.5 13-13.9 25.8-22.5 37.6C0 442.7-.9 448.3 .9 453.4s6 8.9 11.2 10.2l64 16c4.2 1.1 8.7 .3 12.4-2s6.3-6.1 7.1-10.4c8.6-42.8 4.3-81.2-2.1-108.7C90.3 344.3 86 329.8 80 316.5V291.9c0-30.2 10.2-58.7 27.9-81.5c12.9-15.5 29.6-28 49.2-35.7l157-61.7c8.2-3.2 17.5 .8 20.7 9s-.8 17.5-9 20.7l-157 61.7c-12.4 4.9-23.3 12.4-32.2 21.6l159.6 57.6c7.6 2.7 15.6 4.1 23.7 4.1s16.1-1.4 23.7-4.1L624.2 182.6c9.5-3.4 15.8-12.5 15.8-22.6s-6.3-19.1-15.8-22.6L343.7 36.1C336.1 33.4 328.1 32 320 32zM128 408c0 35.3 86 72 192 72s192-36.7 192-72L496.7 262.6 354.5 314c-11.1 4-22.8 6-34.5 6s-23.5-2-34.5-6L143.3 262.6 128 408z"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 512 512"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+        <symbol id="i-wikipedia-w" viewBox="0 0 640 512"><path d="M640 51.2l-.3 12.2c-28.1.8-45 15.8-55.8 40.3-25 57.8-103.3 240-155.3 358.6H415l-81.9-193.1c-32.5 63.6-68.3 130-99.2 193.1-.3.3-15 0-15-.3C172 352.3 122.8 243.4 75.8 133.4 64.4 106.7 26.4 63.4.2 63.7c0-3.1-.3-10-.3-14.2h161.9v13.9c-19.2 1.1-52.8 13.3-43.3 34.2 21.9 49.7 103.6 240.3 125.6 288.6 15-29.7 57.8-109.2 75.3-142.8-13.9-28.3-58.6-133.9-72.8-160-9.7-17.8-36.1-19.4-55.8-19.7V49.8l142.5.3v13.1c-19.4.6-38.1 7.8-29.4 26.1 18.9 40 30.6 68.1 48.1 104.7 5.6-10.8 34.7-69.4 48.1-100.8 8.9-20.6-3.9-28.6-38.6-29.4.3-3.6 0-10.3.3-13.6 44.4-.3 111.1-.3 123.1-.6v13.6c-22.5.8-45.8 12.8-58.1 31.7l-59.2 122.8c6.4 16.1 63.3 142.8 69.2 156.7L559.2 91.8c-8.6-23.1-36.4-28.1-47.2-28.3V49.6l127.8 1.1.2.5z"/></symbol>
+        <symbol id="i-linkedin-in" viewBox="0 0 448 512"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></symbol>
+        <symbol id="i-x-twitter" viewBox="0 0 512 512"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></symbol>
+        <symbol id="i-medium" viewBox="0 0 640 512"><path d="M180.5,74.262C80.813,74.262,0,155.633,0,256S80.819,437.738,180.5,437.738,361,356.373,361,256,280.191,74.262,180.5,74.262Zm288.25,10.646c-49.845,0-90.245,76.619-90.245,171.095s40.406,171.1,90.251,171.1,90.251-76.619,90.251-171.1H559C559,161.5,518.6,84.908,468.752,84.908Zm139.506,17.821c-17.526,0-31.735,68.628-31.735,153.274s14.2,153.274,31.735,153.274S640,340.631,640,256C640,171.351,625.785,102.729,608.258,102.729Z"/></symbol>
+        <symbol id="i-facebook-f" viewBox="0 0 320 512"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+        <symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+        <symbol id="i-calendar-days" viewBox="0 0 448 512"><path d="M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192h80v56H48V192zm0 104h80v64H48V296zm128 0h96v64H176V296zm144 0h80v64H320V296zm80-48H320V192h80v56zm0 160v40c0 8.8-7.2 16-16 16H320V408h80zm-128 0v56H176V408h96zm-144 0v56H64c-8.8 0-16-7.2-16-16V408h80zM272 248H176V192h96v56z"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 512 512"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></symbol>
+    </svg>
     <main class="page">
 
         <aside class="side">
@@ -117,33 +135,29 @@
                 <li>Founding Director of the <a href="https://neurodata.io/">NeuroData lab</a></li>
             </ul>
             <div class="links">
-                <div class="grp"><span class="glab">work</span>
-                    <ul class="icons">
-                    <li><a style="--brand:#4285f4" href="https://scholar.google.com/citations?user=DWPfdT4AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a></li>
-                    <li><a style="--brand:#e879f9" href="https://neurodata.io/about/jovo/" title="Professional Website" aria-label="Professional website"><i class="fas fa-globe"></i></a></li>
-                    <li><a style="--brand:#f4f7fb" href="https://github.com/jovo" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                    <li><a style="--brand:#f4f7fb" href="https://en.wikipedia.org/wiki/Joshua_Vogelstein" title="Wikipedia" aria-label="Wikipedia"><i class="fab fa-wikipedia-w"></i></a></li>
+                <div class="grp" data-g="work">
+                    <ul class="icons" aria-label="Work">
+                    <li><a style="--brand:#4285f4" href="https://scholar.google.com/citations?user=DWPfdT4AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg class="ic" aria-hidden="true"><use href="#i-graduation-cap"/></svg></a></li>
+                    <li><a style="--brand:#e879f9" href="https://neurodata.io/about/jovo/" title="Professional Website" aria-label="Professional website"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://github.com/jovo" title="GitHub" aria-label="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://en.wikipedia.org/wiki/Joshua_Vogelstein" title="Wikipedia" aria-label="Wikipedia"><svg class="ic" aria-hidden="true"><use href="#i-wikipedia-w"/></svg></a></li>
                     </ul>
                 </div>
-                <div class="grp"><span class="glab">follow</span>
-                    <ul class="icons">
-                    <li><a style="--brand:#3b8fe0" href="https://www.linkedin.com/in/jovo1/" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                    <li><a style="--brand:#f4f7fb" href="https://twitter.com/neuro_data" title="Twitter" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a></li>
-                    <li><a style="--brand:#f4f7fb" href="https://medium.com/@progl" title="Medium blog" aria-label="Medium blog"><i class="fab fa-medium"></i></a></li>
-                    <li><a style="--brand:#3b82f6" href="https://www.facebook.com/jovo1" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
-                    <li><a style="--brand:#e4405f" href="https://www.instagram.com/a.mystical.mind/" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                <div class="grp" data-g="follow">
+                    <ul class="icons" aria-label="Follow">
+                    <li><a style="--brand:#3b8fe0" href="https://www.linkedin.com/in/jovo1/" title="LinkedIn" aria-label="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin-in"/></svg></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://twitter.com/neuro_data" title="Twitter" aria-label="Twitter"><svg class="ic" aria-hidden="true"><use href="#i-x-twitter"/></svg></a></li>
+                    <li><a style="--brand:#f4f7fb" href="https://medium.com/@progl" title="Medium blog" aria-label="Medium blog"><svg class="ic" aria-hidden="true"><use href="#i-medium"/></svg></a></li>
+                    <li><a style="--brand:#3b82f6" href="https://www.facebook.com/jovo1" title="Facebook" aria-label="Facebook"><svg class="ic" aria-hidden="true"><use href="#i-facebook-f"/></svg></a></li>
+                    <li><a style="--brand:#e4405f" href="https://www.instagram.com/a.mystical.mind/" title="Instagram" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
                     </ul>
                 </div>
-                <div class="grp"><span class="glab">practice</span>
-                    <ul class="icons">
+                <div class="grp" data-g="practice-contact">
+                    <ul class="icons" aria-label="Practice and contact">
                     <li><a style="--brand:#e0a21b" href="https://www.sacredsons.com/" title="Sacred Son LT1" aria-label="Sacred Son LT1"><span class="logo" style="--src:url(source/img/icons/sacredsons.png);--color:url(source/img/icons/sacredsons-color.png)"></span></a></li>
                     <li><a style="--brand:#d0182b" href="https://conscious.is/" title="CLG Certified 15 Commitments Coach" aria-label="CLG Certified 15 Commitments Coach"><span class="logo" style="--src:url(source/img/icons/conscious.png);--color:url(source/img/icons/conscious-color.png)"></span></a></li>
-                    </ul>
-                </div>
-                <div class="grp"><span class="glab">contact</span>
-                    <ul class="icons">
-                    <li><a style="--brand:#f6c343" href="mailto:kbiasuc1@jhu.edu?subject=Message for Joshua Vogelstein" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-                    <li><a style="--brand:#f6c343" href="https://calendly.com/joshuav/" title="hang out" aria-label="Book a time"><i class="far fa-calendar-alt"></i></a></li>
+                    <li class="gap"><a style="--brand:#f6c343" href="mailto:kbiasuc1@jhu.edu?subject=Message for Joshua Vogelstein" title="Email" aria-label="Email"><svg class="ic" aria-hidden="true"><use href="#i-envelope"/></svg></a></li>
+                    <li><a style="--brand:#f6c343" href="https://calendly.com/joshuav/" title="hang out" aria-label="Book a time"><svg class="ic" aria-hidden="true"><use href="#i-calendar-days"/></svg></a></li>
                     </ul>
                 </div>
             </div>
@@ -154,8 +168,8 @@
                 <div class="tl-head">
                     <h2>timeline</h2>
                     <ul class="legend" aria-label="Legend">
-                        <li class="ev life"><span class="node"><i class="fas fa-heart" aria-hidden="true"></i></span>family</li>
-                        <li class="ev algo"><span class="node"><i class="fas fa-star" aria-hidden="true"></i></span>SOTA algorithm</li>
+                        <li class="ev life"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span>family</li>
+                        <li class="ev algo"><span class="node"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>SOTA algorithm</li>
                         <li class="ev work"><span class="node"></span>career</li>
                     </ul>
                 </div>
@@ -182,7 +196,7 @@
                     <li class="year">
                         <h3>2022</h3>
                         <ul class="evs">
-                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">Hawk born</div></li>
+                            <li class="ev life"><span class="node" title="family"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div class="txt">Hawk born</div></li>
                         </ul>
                     </li>
                     <li class="year">
@@ -194,11 +208,11 @@
                     <li class="year">
                         <h3>2019</h3>
                         <ul class="evs">
-                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">Owl born</div></li>
+                            <li class="ev life"><span class="node" title="family"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div class="txt">Owl born</div></li>
                             <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-developed <a href="https://graspologic-org.github.io/graspologic/">graph machine learning library</a> with Microsoft Research</div></li>
-                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-star" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for spectral embedding (<a href="https://jmlr.org/papers/v20/19-490.html">paper</a>, <a href="https://github.com/graspologic-org/graspologic">code</a>)</div></li>
-                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-star" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for high dimensional clustering (<a href="https://arxiv.org/abs/1909.02688">paper</a>, <a href="https://github.com/tathey1/autogmm">code</a>)</div></li>
-                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-star" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for geodesic estimation (<a href="https://arxiv.org/abs/1907.02844">paper</a>, <a href="https://github.com/neurodata/treeple">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><div class="txt">SOTA algorithm for spectral embedding (<a href="https://jmlr.org/papers/v20/19-490.html">paper</a>, <a href="https://github.com/graspologic-org/graspologic">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><div class="txt">SOTA algorithm for high dimensional clustering (<a href="https://arxiv.org/abs/1909.02688">paper</a>, <a href="https://github.com/tathey1/autogmm">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><div class="txt">SOTA algorithm for geodesic estimation (<a href="https://arxiv.org/abs/1907.02844">paper</a>, <a href="https://github.com/neurodata/treeple">code</a>)</div></li>
                         </ul>
                     </li>
                     <li class="year">
@@ -210,32 +224,32 @@
                     <li class="year">
                         <h3>2017</h3>
                         <ul class="evs">
-                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">Lion born</div></li>
+                            <li class="ev life"><span class="node" title="family"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div class="txt">Lion born</div></li>
                         </ul>
                     </li>
                     <li class="year">
                         <h3>2016</h3>
                         <ul class="evs">
-                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-star" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for high dimensional hypothesis testing (<a href="https://elifesciences.org/articles/41690">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multiscale_graphcorr.html">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><div class="txt">SOTA algorithm for high dimensional hypothesis testing (<a href="https://elifesciences.org/articles/41690">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multiscale_graphcorr.html">code</a>)</div></li>
                         </ul>
                     </li>
                     <li class="year">
                         <h3>2015</h3>
                         <ul class="evs">
-                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-star" aria-hidden="true"></i></span><div class="txt">Co-developed <a href="https://arxiv.org/abs/1506.03410">ML method</a> which is Google's <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">recommended</a> tabular ML method since 2023: the SOTA algorithm for tabular supervised learning (<a href="https://jmlr.org/papers/v21/18-664.html">paper</a>, <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><div class="txt">Co-developed <a href="https://arxiv.org/abs/1506.03410">ML method</a> which is Google's <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">recommended</a> tabular ML method since 2023: the SOTA algorithm for tabular supervised learning (<a href="https://jmlr.org/papers/v21/18-664.html">paper</a>, <a href="https://ydf.readthedocs.io/en/latest/hyperparameters/#hyper-parameter-templates">code</a>)</div></li>
                         </ul>
                     </li>
                     <li class="year">
                         <h3>2014</h3>
                         <ul class="evs">
-                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">married the love of my life</div></li>
+                            <li class="ev life"><span class="node" title="family"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div class="txt">married the love of my life</div></li>
                         </ul>
                     </li>
                     <li class="year">
                         <h3>2011</h3>
                         <ul class="evs">
                             <li class="ev work"><span class="node" title="career"></span><div class="txt">Co-founded <a href="https://neurodata.io/project/ocp/">Open Connectome Project</a>, absorbed by Applied Physics Lab in 2020</div></li>
-                            <li class="ev algo"><span class="node" title="SOTA algorithm"><i class="fas fa-star" aria-hidden="true"></i></span><div class="txt">SOTA algorithm for graph matching (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121002">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/optimize.qap-faq.html">code</a>)</div></li>
+                            <li class="ev algo"><span class="node" title="SOTA algorithm"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><div class="txt">SOTA algorithm for graph matching (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121002">paper</a>, <a href="https://docs.scipy.org/doc/scipy/reference/optimize.qap-faq.html">code</a>)</div></li>
                         </ul>
                     </li>
                     <li class="year">
@@ -247,7 +261,7 @@
                     <li class="year">
                         <h3>1983</h3>
                         <ul class="evs">
-                            <li class="ev life"><span class="node" title="family"><i class="fas fa-heart" aria-hidden="true"></i></span><div class="txt">fell in love with the love of my life</div></li>
+                            <li class="ev life"><span class="node" title="family"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div class="txt">fell in love with the love of my life</div></li>
                         </ul>
                     </li>
                 </ol>
