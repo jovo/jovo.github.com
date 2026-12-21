@@ -75,7 +75,7 @@
         .tl::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: calc(var(--yr) + var(--gap) + var(--node) / 2 - 1px); width: 2px; background: linear-gradient(var(--rule), var(--rule)) no-repeat; background-size: 2px 100%; }
         .year { display: grid; grid-template-columns: var(--yr) minmax(0, 1fr); gap: var(--gap); }
         .year + .year { margin-top: 10px; }
-        .year h3 { margin: 0; padding-top: 4px; text-align: right; font-family: var(--title); font-size: 1.05rem; color: var(--muted); }
+        .year h3 { margin: 0; padding: 0; line-height: var(--node); text-align: right; font-family: var(--title); font-size: 1.05rem; color: var(--muted); }
         .evs { list-style: none; margin: 0; padding: 0; }
         .ev { display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: 16px; align-items: start; }
         .evs .ev { padding-bottom: 18px; }
@@ -83,8 +83,9 @@
         .ev.work .node::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
         .ev.algo .node { border-color: #4a5a78; background: #0f141c; font-size: 13px; }
         .ev.life .node { border-color: var(--em); background: #2a1030; color: var(--em); }
-        .txt { padding-top: 3px; }
-        .ev.life .txt { color: var(--em); font-family: var(--title); font-size: 1.05rem; padding-top: 4px; }
+        /* Centre the first line of text on the marker: pad by half the gap between the marker and one line. */
+        .txt { line-height: 1.55; padding-top: max(0px, calc((var(--node) - 1.55em) / 2)); }
+        .ev.life .txt { color: var(--em); font-family: var(--title); font-size: 1.05rem; }
 
         @media (max-width: 960px) {
             .page { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 32px; }
